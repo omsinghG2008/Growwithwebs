@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Om.dev</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* Same design tokens as the main site, so this feels like part of one product */
+    :root {
+      --color-bg:         #E7E2D9;
+      --color-bg-alt:     #DDD7CB;
+      --color-surface:    #FBF9F5;
+      --color-border:     #D2CBBC;
+      --color-ink:        #2A2723;
+      --color-muted:      #6F6A61;
+      --color-accent:     #2F5D50;
+      --color-accent-soft:#CFE2DB;
+      --color-accent-2:   #C2762E;
+
+      --font-display: 'Lora', serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'IBM Plex Mono', monospace;
+
+      --space-xs:  0.5rem;
+      --space-sm:  1rem;
+      --space-md:  1.5rem;
+      --space-lg:  2.5rem;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+
+    .container {
+      max-width: 900px;
+      margin-inline: auto;
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .topbar a {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      text-decoration: underline;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .logo span { color: var(--color-accent); }
+
+    /* ---- Login card ---- */
+    .login-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .login-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .login-card h2 { margin-bottom: var(--space-xs); }
+    .login-card p { color: var(--color-muted); font-size: 0.9rem; margin-bottom: var(--space-md); }
+
+    .form-field { margin-bottom: var(--space-md); }
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+      color: var(--color-muted);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      width: 100%;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-ink);
+    }
+    .form-field textarea {
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 1px;
+      border-color: var(--color-accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      background-color: var(--color-accent);
+      color: var(--color-surface);
+    }
+    .btn:hover { background-color: #264a40; }
+
+    .btn--small {
+      width: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      background-color: transparent;
+      border: 1px solid var(--color-border);
+      color: var(--color-ink);
+    }
+    .btn--small:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+    .btn--danger {
+      width: auto;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.8rem;
+      background-color: transparent;
+      border: 1px solid #C9897A;
+      color: #A23B2E;
+    }
+    .btn--danger:hover { background-color: #A23B2E; color: var(--color-surface); }
+
+    .form-status { margin-top: var(--space-sm); font-size: 0.9rem; min-height: 1.4em; }
+    .form-status--error { color: #A23B2E; }
+
+    /* ---- Dashboard ---- */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-md);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .dashboard-header p { color: var(--color-muted); font-size: 0.9rem; }
+
+    .booking-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .booking-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+    }
+
+    .booking-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .booking-card__name { font-family: var(--font-display); font-size: 1.05rem; }
+
+    .booking-card__plan {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background-color: var(--color-accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .booking-card__meta {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      margin-bottom: var(--space-xs);
+    }
+    .booking-card__meta a { color: var(--color-accent); text-decoration: underline; }
+
+    .booking-card__message {
+      font-size: 0.9rem;
+      color: var(--color-ink);
+      margin-bottom: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--color-border);
+    }
+
+    .booking-card__date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--color-muted);
+      padding: var(--space-lg);
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    /* ---- Tabs (switch between Bookings and Client Records) ---- */
+    .tabs {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.2rem;
+      color: var(--color-muted);
+      border-bottom: 2px solid transparent;
+    }
+    .tab-btn.active {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    /* ---- Client form ---- */
+    .client-form-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .client-form-card h3 { margin-bottom: var(--space-sm); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-sm) var(--space-md);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .form-actions .btn { width: auto; }
+
+    .credentials-box {
+      font-size: 0.9rem;
+      margin-bottom: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .credentials-box span {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--color-ink);
+      word-break: break-all;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .card-actions .btn { width: auto; }
+
+    [hidden] { display: none !important; }
+    img {
+      width: auto;
+      height: 10vh;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="topbar">
+      <img src="logo-full_2.png" alt="logo">
+      <a href="index.html">← Back to website</a>
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+    <section class="login-wrap" id="loginSection">
+      <div class="login-card">
+        <h2>Admin Login</h2>
+        <p>Enter the email and password you set up in Firebase Authentication.</p>
+
+        <form id="loginForm">
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+          </div>
+          <button type="submit" class="btn">Log In</button>
+          <p class="form-status" id="loginStatus"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboardSection" hidden>
+
+      <!-- Tabs to switch between Bookings (from website) and Client Records (manual entries) -->
+      <div class="tabs">
+        <button class="tab-btn active" data-target="bookingsTab">Bookings</button>
+        <button class="tab-btn" data-target="clientsTab">Client Records</button>
+        <button class="btn btn--small" id="logoutButton" style="margin-left:auto; align-self:center; height:fit-content;">Log Out</button>
+      </div>
+
+      <!-- ---------- TAB 1: Bookings from the website form ---------- -->
+      <div id="bookingsTab">
+        <div class="dashboard-header">
+          <div>
+            <h2>Bookings &amp; Enquiries</h2>
+            <p id="bookingCount"></p>
+          </div>
+        </div>
+
+        <div class="booking-list" id="bookingList">
+          <!-- Booking cards get inserted here by JavaScript -->
+        </div>
+      </div>
+
+      <!-- ---------- TAB 2: Client Records (manual entries) ---------- -->
+      <div id="clientsTab" hidden>
+        <div class="dashboard-header">
+          <div>
+            <h2>Client Records</h2>
+            <p id="clientCount"></p>
+          </div>
+        </div>
+
+        <!-- Add / Edit form -->
+        <div class="client-form-card">
+          <h3 id="formTitle">Add New Client</h3>
+          <form id="clientForm">
+
+            <!-- Hidden field: empty when adding a new client, filled with an ID when editing -->
+            <input type="hidden" id="clientId">
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="clientName">Client Name</label>
+                <input type="text" id="clientName" required>
+              </div>
+              <div class="form-field">
+                <label for="clientBusiness">Business / Service</label>
+                <input type="text" id="clientBusiness" placeholder="e.g. Gym, Salon, Clinic">
+              </div>
+              <div class="form-field">
+                <label for="clientPhone">Phone</label>
+                <input type="text" id="clientPhone" placeholder="10-digit number">
+              </div>
+              <div class="form-field">
+                <label for="clientEmail">Email</label>
+                <input type="email" id="clientEmail">
+              </div>
+              <div class="form-field">
+                <label for="clientDomain">Domain Name</label>
+                <input type="text" id="clientDomain" placeholder="e.g. ramgym.com">
+              </div>
+              <div class="form-field">
+                <label for="paymentAmount">Payment Amount (₹)</label>
+                <input type="number" id="paymentAmount" placeholder="e.g. 4999">
+              </div>
+              <div class="form-field">
+                <label for="paymentStatus">Payment Status</label>
+                <select id="paymentStatus">
+                  <option value="Pending">Pending</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Paid">Paid</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="paymentMethod">Payment Method</label>
+                <input type="text" id="paymentMethod" placeholder="UPI / Bank Transfer / Cash">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="clientCredentials">Logins &amp; Credentials</label>
+              <textarea id="clientCredentials" rows="3" placeholder="Domain login - user / pass&#10;Firebase login - email / pass&#10;Hosting login - ..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="clientNotes">Notes / Caption</label>
+              <textarea id="clientNotes" rows="2" placeholder="Anything you want to remember about this client..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" id="clientSubmitBtn">Save Client</button>
+              <button type="button" class="btn btn--small" id="cancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+            <p class="form-status" id="clientFormStatus"></p>
+          </form>
+        </div>
+
+        <!-- List of saved client records -->
+        <div class="booking-list" id="clientList">
+          <!-- Client cards get inserted here by JavaScript -->
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script type="module">
+
+    /* ----------------------------------------------------------
+       SETUP REMINDER
+       - Make sure Email/Password sign-in is enabled in Firebase
+         Authentication, and you've added at least one user there.
+       - Make sure your Firestore rules allow read/write only when
+         request.auth != null, and that this rule covers BOTH the
+         "bookings" collection AND the new "clientRecords" collection.
+       ---------------------------------------------------------- */
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBjnQqWaNlnzDF1-iB1dhncaGOykVP0OQM",
+      authDomain: "my-portfolio-website-afd8c.firebaseapp.com",
+      projectId: "my-portfolio-website-afd8c",
+      storageBucket: "my-portfolio-website-afd8c.firebasestorage.app",
+      messagingSenderId: "584821323625",
+      appId: "1:584821323625:web:08b265127c2079d155aff8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ---- Shared elements ----
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const loginForm = document.getElementById("loginForm");
+    const loginStatus = document.getElementById("loginStatus");
+    const logoutButton = document.getElementById("logoutButton");
+
+    // ---- Bookings tab elements ----
+    const bookingList = document.getElementById("bookingList");
+    const bookingCount = document.getElementById("bookingCount");
+
+    // ---- Client Records tab elements ----
+    const clientList = document.getElementById("clientList");
+    const clientCount = document.getElementById("clientCount");
+    const clientForm = document.getElementById("clientForm");
+    const clientFormStatus = document.getElementById("clientFormStatus");
+    const clientIdField = document.getElementById("clientId");
+    const formTitle = document.getElementById("formTitle");
+    const clientSubmitBtn = document.getElementById("clientSubmitBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    let unsubscribeFromBookings = null;
+    let unsubscribeFromClients = null;
+
+    // =================================================================
+    // TABS — switch between "Bookings" and "Client Records"
+    // =================================================================
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = {
+      bookingsTab: document.getElementById("bookingsTab"),
+      clientsTab: document.getElementById("clientsTab")
+    };
+
+    tabButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        button.classList.add("active");
+
+        const target = button.dataset.target;
+        Object.keys(tabContents).forEach((key) => {
+          tabContents[key].hidden = key !== target;
+        });
+      });
+    });
+
+    // =================================================================
+    // LOGIN / LOGOUT
+    // =================================================================
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      loginStatus.textContent = "Logging in...";
+      loginStatus.className = "form-status";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        // onAuthStateChanged below will handle showing the dashboard
+      } catch (error) {
+        console.error("Login error:", error);
+        loginStatus.textContent = "Incorrect email or password.";
+        loginStatus.classList.add("form-status--error");
+      }
+    });
+
+    logoutButton.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    // ---- AUTH STATE: switch between login screen and dashboard ----
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginSection.hidden = true;
+        dashboardSection.hidden = false;
+        loginForm.reset();
+        loginStatus.textContent = "";
+        startBookingListener();
+        startClientListener();
+      } else {
+        loginSection.hidden = false;
+        dashboardSection.hidden = true;
+
+        if (unsubscribeFromBookings) {
+          unsubscribeFromBookings();
+          unsubscribeFromBookings = null;
+        }
+        if (unsubscribeFromClients) {
+          unsubscribeFromClients();
+          unsubscribeFromClients = null;
+        }
+      }
+    });
+
+    // =================================================================
+    // BOOKINGS TAB (from your website's contact/booking form)
+    // =================================================================
+
+    function startBookingListener() {
+      const bookingsQuery = query(
+        collection(db, "bookings"),
+        orderBy("createdAt", "desc")
+      );
+
+      unsubscribeFromBookings = onSnapshot(bookingsQuery, (snapshot) => {
+        bookingList.innerHTML = "";
+        bookingCount.textContent = `${snapshot.size} total`;
+
+        if (snapshot.empty) {
+          bookingList.innerHTML = `<div class="empty-state">No bookings yet.</div>`;
+          return;
+        }
+
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          bookingList.appendChild(createBookingCard(docSnap.id, data));
+        });
+      });
+    }
+
+    function createBookingCard(id, data) {
+      const card = document.createElement("article");
+      card.className = "booking-card";
+
+      let dateText = "Just now";
+      if (data.createdAt && data.createdAt.toDate) {
+        dateText = data.createdAt.toDate().toLocaleString("en-IN", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+      }
+
+      card.innerHTML = `
+        <div class="booking-card__top">
+          <span class="booking-card__name">${escapeHtml(data.name || "Unnamed")}</span>
+          <span class="booking-card__plan">${escapeHtml(data.selectedPlan || "Not specified")}</span>
+        </div>
+        <p class="booking-card__meta">
+          ${escapeHtml(data.businessType || "—")} ·
+          <a href="https://wa.me/91${escapeHtml(data.phone || "")}" target="_blank" rel="noopener">${escapeHtml(data.phone || "No phone")}</a>
+        </p>
+        ${data.message ? `<p class="booking-card__message">${escapeHtml(data.message)}</p>` : ""}
+        <p class="booking-card__date">${dateText}</p>
+      `;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "btn btn--danger";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", async () => {
+        const confirmed = window.confirm(`Delete the enquiry from ${data.name || "this person"}?`);
+        if (!confirmed) return;
+
+        try {
+          await deleteDoc(doc(db, "bookings", id));
+        } catch (error) {
+          console.error("Delete error:", error);
+          alert("Couldn't delete this entry. Please try again.");
+        }
+      });
+
+      card.appendChild(deleteButton);
+      return card;
+    }
+
+    // =================================================================
+    // CLIENT RECORDS TAB (your manual entries for offline clients)
+    // =================================================================
+
+    function startClientListener() {
+      const clientsQuery = query(
+        collection(db, "clientRecords"),
+        orderBy("createdAt", "desc")
+      );
+
+      unsubscribeFromClients = onSnapshot(clientsQuery, (snapshot) => {
+        clientList.innerHTML = "";
+        clientCount.textContent = `${snapshot.size} total`;
+
+        if (snapshot.empty) {
+          clientList.innerHTML = `<div class="empty-state">No client records yet. Add one above.</div>`;
+          return;
+        }
+
+        snapshot.forEach((docSnap) => {
+          clientList.appendChild(createClientCard(docSnap.id, docSnap.data()));
+        });
+      });
+    }
+
+    function createClientCard(id, data) {
+      const card = document.createElement("article");
+      card.className = "booking-card";
+
+      let dateText = "Just now";
+      if (data.createdAt && data.createdAt.toDate) {
+        dateText = data.createdAt.toDate().toLocaleString("en-IN", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+      }
+
+      const contactBits = [];
+      if (data.phone) {
+        contactBits.push(
+          `<a href="https://wa.me/91${escapeHtml(data.phone)}" target="_blank" rel="noopener">${escapeHtml(data.phone)}</a>`
+        );
+      }
+      if (data.email) {
+        contactBits.push(escapeHtml(data.email));
+      }
+
+      card.innerHTML = `
+        <div class="booking-card__top">
+          <span class="booking-card__name">${escapeHtml(data.name || "Unnamed")}</span>
+          <span class="booking-card__plan">${escapeHtml(data.paymentStatus || "Pending")}</span>
+        </div>
+        <p class="booking-card__meta">
+          ${escapeHtml(data.business || "—")}
+          ${contactBits.length ? " · " + contactBits.join(" · ") : ""}
+        </p>
+        ${data.domain ? `<p class="booking-card__meta">Domain: ${escapeHtml(data.domain)}</p>` : ""}
+        ${data.paymentAmount ? `<p class="booking-card__meta">Payment: ₹${escapeHtml(String(data.paymentAmount))}${data.paymentMethod ? " via " + escapeHtml(data.paymentMethod) : ""}</p>` : ""}
+        ${data.notes ? `<p class="booking-card__message">${escapeHtml(data.notes)}</p>` : ""}
+        <p class="booking-card__date">${dateText}</p>
+      `;
+
+      // --- Credentials block, hidden by default ---
+      if (data.credentials) {
+        const credBox = document.createElement("div");
+        credBox.className = "credentials-box";
+
+        const credText = document.createElement("span");
+        credText.textContent = "•••• logins hidden ••••";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.className = "btn btn--small";
+        toggleBtn.textContent = "Show";
+
+        let visible = false;
+        toggleBtn.addEventListener("click", () => {
+          visible = !visible;
+          credText.textContent = visible ? data.credentials : "•••• logins hidden ••••";
+          credText.style.whiteSpace = visible ? "pre-wrap" : "normal";
+          toggleBtn.textContent = visible ? "Hide" : "Show";
+        });
+
+        credBox.appendChild(credText);
+        credBox.appendChild(toggleBtn);
+        card.appendChild(credBox);
+      }
+
+      // --- Edit / Delete buttons ---
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const editButton = document.createElement("button");
+      editButton.className = "btn btn--small";
+      editButton.textContent = "Edit";
+      editButton.addEventListener("click", () => fillFormForEdit(id, data));
+
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "btn btn--danger";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", async () => {
+        const confirmed = window.confirm(`Delete the record for ${data.name || "this client"}?`);
+        if (!confirmed) return;
+
+        try {
+          await deleteDoc(doc(db, "clientRecords", id));
+        } catch (error) {
+          console.error("Delete error:", error);
+          alert("Couldn't delete this record. Please try again.");
+        }
+      });
+
+      actions.appendChild(editButton);
+      actions.appendChild(deleteButton);
+      card.appendChild(actions);
+
+      return card;
+    }
+
+    // --- Fill the form with an existing record's data, for editing ---
+    function fillFormForEdit(id, data) {
+      clientIdField.value = id;
+      document.getElementById("clientName").value = data.name || "";
+      document.getElementById("clientBusiness").value = data.business || "";
+      document.getElementById("clientPhone").value = data.phone || "";
+      document.getElementById("clientEmail").value = data.email || "";
+      document.getElementById("clientDomain").value = data.domain || "";
+      document.getElementById("paymentAmount").value = data.paymentAmount || "";
+      document.getElementById("paymentStatus").value = data.paymentStatus || "Pending";
+      document.getElementById("paymentMethod").value = data.paymentMethod || "";
+      document.getElementById("clientCredentials").value = data.credentials || "";
+      document.getElementById("clientNotes").value = data.notes || "";
+
+      formTitle.textContent = "Edit Client";
+      clientSubmitBtn.textContent = "Update Client";
+      cancelEditBtn.hidden = false;
+
+      clientForm.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // --- Reset the form back to "Add New Client" mode ---
+    function resetClientForm() {
+      clientForm.reset();
+      clientIdField.value = "";
+      formTitle.textContent = "Add New Client";
+      clientSubmitBtn.textContent = "Save Client";
+      cancelEditBtn.hidden = true;
+      clientFormStatus.textContent = "";
+      clientFormStatus.className = "form-status";
+    }
+
+    cancelEditBtn.addEventListener("click", resetClientForm);
+
+    // --- Save (add new OR update existing) client record ---
+    clientForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const id = clientIdField.value;
+
+      const clientData = {
+        name: document.getElementById("clientName").value.trim(),
+        business: document.getElementById("clientBusiness").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim(),
+        email: document.getElementById("clientEmail").value.trim(),
+        domain: document.getElementById("clientDomain").value.trim(),
+        paymentAmount: document.getElementById("paymentAmount").value.trim(),
+        paymentStatus: document.getElementById("paymentStatus").value,
+        paymentMethod: document.getElementById("paymentMethod").value.trim(),
+        credentials: document.getElementById("clientCredentials").value.trim(),
+        notes: document.getElementById("clientNotes").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      clientFormStatus.textContent = "Saving...";
+      clientFormStatus.className = "form-status";
+
+      try {
+        if (id) {
+          // Editing an existing record
+          await updateDoc(doc(db, "clientRecords", id), clientData);
+        } else {
+          // Adding a brand new record
+          clientData.createdAt = serverTimestamp();
+          await addDoc(collection(db, "clientRecords"), clientData);
+        }
+
+        resetClientForm();
+        clientFormStatus.textContent = "Saved ✅";
+        setTimeout(() => { clientFormStatus.textContent = ""; }, 2000);
+
+      } catch (error) {
+        console.error("Save error:", error);
+        clientFormStatus.textContent = "Couldn't save. Please try again.";
+        clientFormStatus.classList.add("form-status--error");
+      }
+    });
+
+    // Small helper to prevent saved text from breaking the page's HTML
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+  </script>
+
+</body>
+</html>

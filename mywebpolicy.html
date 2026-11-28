@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policies — Om.dev</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-bg:      #E7E2D9;
+      --color-bg-alt:  #DDD7CB;
+      --color-surface: #FBF9F5;
+      --color-border:  #D2CBBC;
+      --color-ink:     #2A2723;
+      --color-muted:   #6F6A61;
+      --color-accent:  #2F5D50;
+      --color-accent-2:#C2762E;
+
+      --font-display: 'Lora', serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'IBM Plex Mono', monospace;
+
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 1.5rem;
+      --space-lg: 2.5rem;
+      --space-xl: 3.5rem;
+
+      --radius-md: 12px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      line-height: 1.7;
+    }
+
+    h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; }
+
+    .container {
+      max-width: 760px;
+      margin-inline: auto;
+      padding: var(--space-lg) var(--space-md);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+    .topbar a { color: var(--color-muted); font-size: 0.9rem; text-decoration: underline; }
+    .logo { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
+    .logo span { color: var(--color-accent); }
+
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: var(--space-sm); }
+
+    .updated {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      margin-bottom: var(--space-xl);
+    }
+
+    .toc {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .toc a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    section { margin-bottom: var(--space-xl); }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    h3 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-xs);
+    }
+
+    p, li { color: var(--color-muted); font-size: 0.95rem; margin-bottom: var(--space-sm); }
+    p strong, li strong { color: var(--color-ink); }
+
+    ul { padding-left: 1.2rem; }
+    ul li { list-style: disc; }
+
+    a.inline-link { color: var(--color-accent); text-decoration: underline; }
+
+    img {
+      width: auto;
+      height: 10vh;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="topbar">
+      <img src="logo-full_2.png" alt="Grow with Webs logo">
+      <a href="index.html">← Back to website</a>
+    </div>
+
+    <h1>Policies</h1>
+    <p class="updated">Last updated: June 2026</p>
+
+    <nav class="toc">
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#refund">Refund &amp; Cancellation Policy</a>
+    </nav>
+
+    <!-- ================= PRIVACY POLICY ================= -->
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+
+      <p>
+        This policy explains what information is collected through this website,
+        how it is used, and how it is kept safe.
+      </p>
+
+      <h3>What information is collected</h3>
+      <p>
+        When you fill in the booking/enquiry form, the following details are collected:
+        your name, phone number, type of business, the package you're interested in,
+        and any message you choose to add.
+      </p>
+
+      <h3>How this information is used</h3>
+      <ul>
+        <li>To get in touch with you on WhatsApp or phone regarding your enquiry.</li>
+        <li>To understand your project requirements before starting work.</li>
+        <li>To keep a record of past and upcoming bookings.</li>
+      </ul>
+
+      <h3>How this information is stored</h3>
+      <p>
+        Submitted details are stored securely using Google Firebase, a widely-used
+        cloud platform. This information is only accessible to <strong>Om</strong>
+        through a password-protected admin login, and is never sold, rented, or
+        shared with third parties.
+      </p>
+
+      <h3>Payment information</h3>
+      <p>
+        Payments made on this website are processed directly by
+        <strong>Razorpay</strong>, a licensed payment gateway. Card, UPI, or
+        banking details are entered directly on Razorpay's secure payment screen
+        and are never seen, collected, or stored by this website.
+      </p>
+
+      <h3>Your rights</h3>
+      <p>
+        You can request to have your submitted details removed at any time by
+        messaging on WhatsApp at
+        <a class="inline-link" href="https://wa.me/919520903782" target="_blank" rel="noopener">+91 95209 03782</a>.
+      </p>
+    </section>
+
+    <!-- ================= TERMS & CONDITIONS ================= -->
+    <section id="terms">
+      <h2>Terms &amp; Conditions</h2>
+
+      <p>
+        By using this website or booking a service, you agree to the following terms.
+      </p>
+
+      <h3>Services offered</h3>
+      <p>
+        Om provides freelance web development services, including informational
+        websites, business websites with working forms and admin access, and
+        advanced websites with automation and online payment features, as
+        described in the pricing section of this website.
+      </p>
+
+      <h3>Project process</h3>
+      <ul>
+        <li>Projects begin after the requirements are discussed and confirmed over WhatsApp or call.</li>
+        <li>An advance booking amount may be required to reserve a project slot, as shown on the website.</li>
+        <li>The final price may vary slightly from the listed package price depending on additional features requested.</li>
+        <li>Delivery timelines will be communicated and agreed upon before work begins.</li>
+      </ul>
+
+      <h3>Client responsibilities</h3>
+      <p>
+        Clients are expected to provide the content (text, images, logo, business
+        details etc.) needed to complete the website in a timely manner. Delays in
+        providing this content may affect the delivery timeline.
+      </p>
+
+      <h3>Limitation</h3>
+      <p>
+        While every effort is made to deliver a working, error-free website,
+        Om is not responsible for losses arising from third-party services used
+        within the website (such as Firebase, Razorpay, WhatsApp, or hosting providers)
+        being temporarily unavailable.
+      </p>
+    </section>
+
+    <!-- ================= REFUND POLICY ================= -->
+    <section id="refund">
+      <h2>Refund &amp; Cancellation Policy</h2>
+
+      <h3>Advance booking amount (₹499)</h3>
+      <ul>
+        <li>The ₹499 advance is used to reserve a project slot and is <strong>fully adjusted</strong> against your final project cost.</li>
+        <li>If you cancel <strong>before any work has started</strong>, the ₹499 advance is fully refundable.</li>
+        <li>If work has already started on your project, the advance is non-refundable, as it covers the time already spent.</li>
+      </ul>
+
+      <h3>Refunds for completed work</h3>
+      <p>
+        Since each website is custom-built for the client, payments made for
+        completed work or delivered milestones are non-refundable. If there is
+        an issue with the delivered work, Om will work with you to fix it as
+        part of the project.
+      </p>
+
+      <h3>How refunds are processed</h3>
+      <p>
+        Approved refunds are processed through Razorpay back to the original
+        payment method, and typically reflect within 5-7 business days,
+        depending on your bank.
+      </p>
+
+      <h3>Questions about a refund</h3>
+      <p>
+        For any refund-related questions, message
+        <a class="inline-link" href="https://wa.me/919520903782" target="_blank" rel="noopener">+91 95209 03782</a>
+        on WhatsApp with your details.
+      </p>
+    </section>
+
+  </div>
+</body>
+</html>

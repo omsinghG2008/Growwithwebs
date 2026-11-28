@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Search Console verification -->
+  <meta name="google-site-verification" content="X85KORQKgM04e0tkKM6IgafflWwH3nRP_anzBy9NIOA" />
+
+  <!-- Canonical: tells Google this is the "official" URL for this page -->
+  <link rel="canonical" href="https://growwithwebs.netlify.app/" />
+
+
+  <!-- ===== SEO: basic meta tags ===== -->
+  <title>Om — Affordable Website Developer in Agra for Gyms, Schools, Salons &amp; Local Businesses</title>
+  <meta name="description" content="Freelance web developer in Agra building fast, responsive websites for gyms, schools, salons, clinics and local businesses — with working forms, WhatsApp integration and online payments. Plans start at ₹1,999.">
+  <meta name="keywords" content="web developer Agra, affordable website India, website for gym, website for school, website for salon, freelance web developer">
+  <meta name="author" content="Om">
+
+  <!-- ===== SEO: Open Graph (controls preview when shared on WhatsApp/Instagram/Facebook) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Om — Affordable Website Developer in Agra">
+  <meta property="og:description" content="Fast, responsive websites for gyms, schools, salons and local businesses — plans starting at ₹1,999.">
+  <!-- og:image and og:url - now filled in with your live Netlify site -->
+  <meta property="og:image" content="https://growwithwebs.netlify.app/weblogo.jpeg">
+  <meta property="og:url" content="https://growwithwebs.netlify.app/">
+
+  <!-- ===== SEO: Twitter card (same idea as Open Graph, for X/Twitter previews) ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Om — Affordable Website Developer in Agra">
+  <meta name="twitter:description" content="Fast, responsive websites for gyms, schools, salons and local businesses — plans starting at ₹1,999.">
+  <meta name="twitter:image" content="https://growwithwebs.netlify.app/weblogo.jpeg">
+
+  <!-- ===== SEO: structured data - tells Google this page represents a local service business ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Om - Web Developer",
+    "url": "https://growwithwebs.netlify.app/",
+    "logo": "https://growwithwebs.netlify.app/weblogo.jpeg",
+    "image": "https://growwithwebs.netlify.app/weblogo.jpeg",
+    "description": "Freelance web developer building websites for gyms, schools, salons, clinics and local businesses.",
+    "areaServed": "Agra, Uttar Pradesh, India",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Agra",
+      "addressRegion": "Uttar Pradesh",
+      "addressCountry": "IN"
+    },
+    "telephone": "+919520903782",
+    "sameAs": [
+      "https://instagram.com/ug_om_singh"
+    ],
+    "priceRange": "₹1,999 - ₹7,999"
+  }
+  </script>
+
+  <!-- Fonts:
+       Lora           -> headings (warm serif, feels designed rather than templated)
+       Inter          -> body text (clean, readable)
+       IBM Plex Mono  -> prices & labels (a small "dev" detail) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ============================================
+       1. DESIGN TOKENS
+       ============================================ */
+    :root {
+      /* Colors - warm, mid-toned, paper-like. No pure black, no pure white. */
+      --color-bg:         #E7E2D9;  /* page background - warm stone */
+      --color-bg-alt:     #DDD7CB;  /* slightly deeper, for alternating sections */
+      --color-surface:    #FBF9F5;  /* card backgrounds - warm off-white */
+      --color-border:     #D2CBBC;  /* hairlines / card borders */
+      --color-ink:        #2A2723;  /* main text - warm near-black */
+      --color-muted:      #6F6A61;  /* secondary text */
+      --color-accent:     #2F5D50;  /* deep teal-green - primary accent */
+      --color-accent-soft:#CFE2DB;  /* light teal - badges, backgrounds */
+      --color-accent-2:   #C2762E;  /* warm ochre - used sparingly */
+      --color-dark:       #232017;  /* footer background */
+      --color-dark-text:  #E7E2D9;
+
+      /* Typography */
+      --font-display: 'Lora', serif;
+      --font-body:    'Inter', sans-serif;
+      --font-mono:    'IBM Plex Mono', monospace;
+
+      /* Spacing scale */
+      --space-xs:  0.5rem;
+      --space-sm:  1rem;
+      --space-md:  1.5rem;
+      --space-lg:  2.5rem;
+      --space-xl:  4rem;
+      --space-2xl: 5.5rem;
+
+      /* Shape */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+
+      /* Layout */
+      --max-width: 1140px;
+    }
+
+    /* ============================================
+       2. RESET / BASE
+       ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: var(--space-md);
+    }
+
+    .section { padding-block: var(--space-2xl); }
+    .section--alt { background-color: var(--color-bg-alt); }
+
+    .section__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section__title {
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section__lead {
+      color: var(--color-muted);
+      max-width: 600px;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      color: var(--color-surface);
+    }
+    .btn--primary:hover { background-color: #264a40; }
+
+    .btn--ghost {
+      background-color: transparent;
+      border-color: var(--color-border);
+      color: var(--color-ink);
+    }
+    .btn--ghost:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn--block { width: 100%; }
+
+    /* ============================================
+       3. HEADER / NAVIGATION
+       ============================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--space-sm);
+    }
+
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .nav__logo img {
+      height: 11vh;
+      width: auto;
+      display: block;
+    }
+    .nav__logo span { color: var(--color-accent); }
+
+    .nav__links {
+      display: flex;
+      gap: var(--space-lg);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav__links a {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 4px;
+      color: var(--color-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .nav__links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-accent);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .nav__links a:hover {
+      color: var(--color-accent);
+      transform: translateY(-2px) perspective(300px) rotateX(6deg);
+    }
+    .nav__links a:hover::after { transform: scaleX(1); }
+
+    .nav__toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+    .nav__toggle span {
+      width: 22px;
+      height: 2px;
+      background-color: var(--color-ink);
+      border-radius: 2px;
+    }
+
+    /* ============================================
+       4. HERO
+       ============================================ */
+    .hero {
+      padding-block: var(--space-2xl);
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero__title {
+      font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+      margin-bottom: var(--space-md);
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero__lead {
+      color: var(--color-muted);
+      font-size: 1.05rem;
+      max-width: 460px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero__actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+
+    /* =====================================================
+       RECEIPT CARD — full cinematic experience
+       ===================================================== */
+    .receipt {
+      display: flex;
+      justify-content: center;
+      /* Only add padding on desktop so mobile isn't pushed out */
+      padding: 1rem 0;
+    }
+
+    .receipt__card {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      cursor: pointer;
+      user-select: none;
+      overflow: visible;
+      z-index: 0;
+
+      /* Layered depth shadow */
+      box-shadow:
+        0 2px  4px  rgba(35,32,23,0.04),
+        0 8px  16px rgba(35,32,23,0.07),
+        0 24px 48px -16px rgba(35,32,23,0.18);
+
+      transform: rotate(-2.5deg) translateY(0px);
+      transition:
+        transform    0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow   0.5s ease,
+        border-color 0.4s ease;
+
+      animation: receiptEnter 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+    }
+
+    /* Entry: slides up, fades in, slight blur clears */
+    @keyframes receiptEnter {
+      from {
+        opacity: 0;
+        transform: rotate(-2.5deg) translateY(50px) scale(0.94);
+        filter: blur(3px);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(-2.5deg) translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    /* Shimmer sweep across card on hover */
+    .receipt__card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255,255,255,0.32) 50%,
+        transparent 75%
+      );
+      background-size: 250% 100%;
+      background-position: 250% 0;
+      transition: background-position 0.65s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .receipt__card:hover::before {
+      background-position: -60% 0;
+    }
+
+    /* Animated glowing border frame — green to gold, spins on hover */
+    .receipt__card::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: calc(var(--radius-md) + 2px);
+      background: linear-gradient(
+        135deg,
+        rgba(47,93,80,0)     0%,
+        rgba(47,93,80,0.40)  35%,
+        rgba(194,118,46,0.38) 60%,
+        rgba(47,93,80,0)     100%
+      );
+      background-size: 300% 300%;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.4s ease;
+      animation: borderRotate 3s linear infinite paused;
+    }
+    .receipt__card:hover::after {
+      opacity: 1;
+      animation-play-state: running;
+    }
+    @keyframes borderRotate {
+      0%   { background-position: 0%   0%;   }
+      50%  { background-position: 100% 100%; }
+      100% { background-position: 0%   0%;   }
+    }
+
+    /* Hover: straightens, lifts, dramatic multi-layer shadow */
+    .receipt__card:hover {
+      transform: rotate(-0.8deg) translateY(-12px) scale(1.03);
+      border-color: rgba(47,93,80,0.25);
+      box-shadow:
+        0 0  0 1px   rgba(47,93,80,0.10),
+        0 4px 8px    rgba(47,93,80,0.08),
+        0 16px 32px  rgba(35,32,23,0.12),
+        0 36px 64px -8px rgba(35,32,23,0.18),
+        0 0  48px    rgba(194,118,46,0.04);
+    }
+
+    /* Click: presses down like a real physical card */
+    .receipt__card:active {
+      transform: rotate(-1.8deg) translateY(-3px) scale(0.975);
+      box-shadow:
+        0 2px  6px rgba(35,32,23,0.12),
+        0 8px 20px rgba(35,32,23,0.10);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    /* Label */
+    .receipt__label {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeSlideDown 0.45s ease 0.55s forwards;
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Title — turns accent on hover */
+    .receipt__name {
+      position: relative;
+      z-index: 2;
+      font-size: 1.25rem;
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px dashed var(--color-border);
+      opacity: 0;
+      animation: fadeSlideDown 0.45s ease 0.70s forwards;
+      transition: color 0.35s ease;
+    }
+    .receipt__card:hover .receipt__name {
+      color: var(--color-accent);
+    }
+
+    /* List items — cascade in, then nudge right on card hover */
+    .receipt__items {
+      position: relative;
+      z-index: 2;
+      margin-bottom: var(--space-md);
+    }
+    .receipt__items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateX(-12px);
+      animation: itemSlideIn 0.45s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+      transition: background-color 0.2s ease, transform 0.25s ease;
+    }
+    .receipt__items li:nth-child(1) { animation-delay: 0.80s; }
+    .receipt__items li:nth-child(2) { animation-delay: 0.94s; }
+    .receipt__items li:nth-child(3) { animation-delay: 1.08s; }
+    .receipt__items li:nth-child(4) { animation-delay: 1.22s; }
+
+    @keyframes itemSlideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* On card hover: each row nudges right, staggered */
+    .receipt__card:hover .receipt__items li:nth-child(1) { transform: translateX(4px); transition-delay: 0.00s; }
+    .receipt__card:hover .receipt__items li:nth-child(2) { transform: translateX(4px); transition-delay: 0.05s; }
+    .receipt__card:hover .receipt__items li:nth-child(3) { transform: translateX(4px); transition-delay: 0.10s; }
+    .receipt__card:hover .receipt__items li:nth-child(4) { transform: translateX(4px); transition-delay: 0.15s; }
+
+    /* Individual row hover */
+    .receipt__items li:hover {
+      background-color: rgba(47,93,80,0.06);
+      transform: translateX(7px) !important;
+    }
+
+    .receipt__items li span:first-child { color: var(--color-ink); }
+    .receipt__items li span:last-child {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--color-accent);
+      transition: font-weight 0.2s ease;
+    }
+    .receipt__items li:hover span:last-child { font-weight: 700; }
+
+    /* Total row */
+    .receipt__total {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--color-border);
+      padding-top: var(--space-sm);
+      opacity: 0;
+      animation: fadeUp 0.45s ease 1.32s forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .receipt__total span:first-child {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      transition: color 0.3s ease;
+    }
+    .receipt__card:hover .receipt__total span:first-child {
+      color: var(--color-ink);
+    }
+
+    /* Price — star of the show */
+    .receipt__price {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 1.55rem;  /* restored full size */
+      font-weight: 600;
+      color: var(--color-accent-2);  /* theme ochre — #C2762E */
+      opacity: 0;
+      /* forwards = stays at final keyframe state (opacity:1, scale:1) after pop */
+      animation: pricePop 0.7s cubic-bezier(0.34,1.56,0.64,1) 1.5s forwards;
+      cursor: pointer;
+    }
+
+    /* Golden halo behind price — appears on card hover */
+    .receipt__price::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 10px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(194,118,46,0.11) 0%,
+        transparent 68%
+      );
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+      pointer-events: none;
+    }
+    .receipt__card:hover .receipt__price::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Price text */
+    .price__text {
+      display: inline-block;
+      position: relative;
+      transition:
+        transform      0.4s cubic-bezier(0.34,1.56,0.64,1),
+        letter-spacing 0.4s ease,
+        color          0.3s ease,
+        text-shadow    0.3s ease;
+    }
+
+    /* Golden underline grows from center */
+    .price__text::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-accent-2), transparent);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      transition: width 0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    /* Price reacts when CARD is hovered — not just price itself */
+    .receipt__card:hover .price__text {
+      transform: scale(1.22) translateY(-2px);
+      letter-spacing: 0.05em;
+      color: #d4873a;
+      text-shadow:
+        0 0  4px rgba(194,118,46,0.45),
+        0 0 12px rgba(194,118,46,0.22),
+        0 0 24px rgba(194,118,46,0.10);
+    }
+    .receipt__card:hover .price__text::after {
+      width: 110%;
+    }
+
+    /* Sparkles */
+    .price__sparkles {
+      position: absolute;
+      inset: -18px;
+      pointer-events: none;
+    }
+    .sp {
+      position: absolute;
+      font-size: 0.65rem;
+      color: var(--color-accent);  /* teal — matches theme better than bright gold */
+      opacity: 0;
+      transform: scale(0);
+    }
+    .sp1 { top: 2px;    left: 2px;  }
+    .sp2 { top: 2px;    right: 2px; }
+    .sp3 { bottom: 2px; left: 6px;  }
+    .sp4 { bottom: 2px; right: 6px; }
+
+    /* Sparkles trigger on CARD hover, not just price hover */
+    .receipt__card:hover .sp1 { animation: sparkFly1 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.05s forwards; }
+    .receipt__card:hover .sp2 { animation: sparkFly2 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.12s forwards; }
+    .receipt__card:hover .sp3 { animation: sparkFly3 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.18s forwards; }
+    .receipt__card:hover .sp4 { animation: sparkFly4 0.65s cubic-bezier(0.34,1.56,0.64,1) 0.24s forwards; }
+
+    @keyframes sparkFly1 {
+      0%   { opacity:0; transform: scale(0)   translate(0,0); }
+      45%  { opacity:1; }
+      100% { opacity:0; transform: scale(1.5) translate(-16px,-16px) rotate(40deg); }
+    }
+    @keyframes sparkFly2 {
+      0%   { opacity:0; transform: scale(0)   translate(0,0); }
+      45%  { opacity:1; }
+      100% { opacity:0; transform: scale(1.5) translate(16px,-16px)  rotate(-40deg); }
+    }
+    @keyframes sparkFly3 {
+      0%   { opacity:0; transform: scale(0)   translate(0,0); }
+      45%  { opacity:1; }
+      100% { opacity:0; transform: scale(1.3) translate(-14px,14px)  rotate(20deg); }
+    }
+    @keyframes sparkFly4 {
+      0%   { opacity:0; transform: scale(0)   translate(0,0); }
+      45%  { opacity:1; }
+      100% { opacity:0; transform: scale(1.3) translate(14px,14px)   rotate(-20deg); }
+    }
+
+    /* Entry pop — price bounces in */
+    @keyframes pricePop {
+      0%   { opacity:0; transform: scale(0.55) translateY(8px); }
+      55%  { opacity:1; transform: scale(1.12) translateY(-2px); }
+      78%  { transform: scale(0.97) translateY(1px); }
+      100% { opacity:1; transform: scale(1)    translateY(0);   }
+    }
+
+    /* FIX: use a separate class name "price-glowing" to avoid
+       conflict with the site-wide .reveal "is-visible" class */
+    .receipt__price.price-glowing {
+      /* Keep it fully visible — never let it disappear */
+      opacity: 1 !important;
+      transform: scale(1) !important;
+      animation: priceIdleGlow 3.5s ease-in-out infinite;
+    }
+    @keyframes priceIdleGlow {
+      /* Subtle ochre glow — toned to warm stone theme */
+      0%,100% { filter: drop-shadow(0 0 0px rgba(194,118,46,0));    }
+      50%     { filter: drop-shadow(0 0 5px rgba(194,118,46,0.38)); }
+    }
+
+        /* ============================================
+       5. SERVICES
+       ============================================ */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      border-radius: var(--radius-sm);
+    }
+
+    .service-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-dark);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+
+    }
+
+    .service-card__icon {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .service-card h3 { font-size: 1.15rem; margin-bottom: var(--space-xs); }
+    .service-card p { color: var(--color-muted); font-size: 0.95rem; }
+
+    /* ============================================
+       6. PRICING
+       ============================================ */
+    .pricing-group { margin-bottom: var(--space-xl); }
+
+    .pricing-group__title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .price-card {
+      position: relative;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .price-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: 0 16px 32px -24px rgba(47, 93, 80, 0.35);
+    }
+
+    .price-card.is-selected {
+      border-color: var(--color-accent);
+      transform: translateY(-6px);
+      box-shadow:
+        0 0 0 1px var(--color-accent),
+        0 18px 36px -18px rgba(47, 93, 80, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .price-card__name { font-size: 1.1rem; margin-bottom: var(--space-xs); }
+
+    .price-card__price {
+      font-family: var(--font-mono);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .price-card__features { flex: 1; margin-bottom: var(--space-md); }
+    .price-card__features li {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+      padding-block: 0.35rem;
+      padding-left: 1.3rem;
+      position: relative;
+    }
+    .price-card__features li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--color-accent-2);
+    }
+
+    .price-card--featured::after {
+      content: "Popular choice";
+      position: absolute;
+      top: -12px;
+      right: var(--space-md);
+      background-color: var(--color-accent-2);
+      color: var(--color-surface);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* ============================================
+       7. BOOKING + RESERVE
+       ============================================ */
+    .booking {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .selected-plan {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      font-size: 0.95rem;
+    }
+    .selected-plan strong { color: var(--color-accent); }
+    .selected-plan a { color: var(--color-accent-2); text-decoration: underline; }
+
+    .form-field { margin-bottom: var(--space-md); }
+
+    .form-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+      color: var(--color-muted);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      color: var(--color-ink);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 1px;
+      border-color: var(--color-accent);
+    }
+
+    .form-field textarea { resize: vertical; min-height: 100px; }
+
+    .form-status { margin-top: var(--space-sm); font-size: 0.9rem; min-height: 1.4em; }
+    .form-status--success { color: var(--color-accent); }
+    .form-status--error   { color: #A23B2E; }
+
+    .reserve-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      position: sticky;
+      top: 96px;
+    }
+
+    .reserve-card h3 { margin-bottom: var(--space-xs); }
+    .reserve-card p { color: var(--color-muted); font-size: 0.9rem; margin-bottom: var(--space-md); }
+
+    .reserve-card__amount {
+      font-family: var(--font-mono);
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--color-accent-2);
+      margin-bottom: var(--space-md);
+    }
+    .reserve-card__amount small { font-size: 1rem; color: var(--color-muted); font-weight: 500; font-family: var(--font-body); }
+
+    .reserve-card__note { font-size: 0.8rem; color: var(--color-muted); margin-top: var(--space-sm); }
+
+    /* ============================================
+       8. FOOTER
+       ============================================ */
+    .site-footer {
+      background-color: var(--color-dark);
+      color: var(--color-dark-text);
+      padding-block: var(--space-xl);
+    }
+
+    .footer-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+    }
+    .footer-logo img {
+      height: 90px;
+      width: auto;
+      background-color: var(--color-bg);
+      border-radius: var(--radius-md);
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .footer-grid h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      margin-bottom: var(--space-sm);
+      color: var(--color-dark-text);
+    }
+
+    .footer-grid address, .footer-grid ul {
+      font-size: 0.9rem;
+      color: #B9B3A6;
+    }
+    .footer-grid address { font-style: normal; line-height: 1.8; }
+    .footer-grid ul li { margin-bottom: 0.4rem; }
+    .footer-grid ul a:hover, .footer-grid address a:hover { color: var(--color-accent-soft); }
+
+    .footer-bottom {
+      border-top: 1px solid #3A362D;
+      padding-top: var(--space-md);
+      font-size: 0.8rem;
+      color: #8A8478;
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+
+    /* Floating action buttons (WhatsApp, Call, Instagram) */
+    .floating-actions {
+      position: fixed;
+      bottom: var(--space-md);
+      right: var(--space-md);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+    }
+
+    .floating-actions__btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px -12px rgba(0,0,0,0.4);
+    }
+
+    .floating-actions__btn--whatsapp {
+      background-color: #25D366;
+      color: #0E2C19;
+    }
+
+    .floating-actions__btn--call {
+      background-color: var(--color-accent);
+      color: var(--color-surface);
+    }
+
+    .floating-actions__btn--insta {
+      background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+      color: #FFFFFF;
+    }
+
+    /* ============================================
+       9. SCROLL REVEAL
+       ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Pricing cards — 3 directional reveal classes */
+    .reveal-left,
+    .reveal-bottom,
+    .reveal-right {
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Left card slides in from the left */
+    .reveal-left   { transform: translateX(-40px); }
+
+    /* Middle card slides in from below */
+    .reveal-bottom { transform: translateY(36px); transition-delay: 0.12s; }
+
+    /* Right card slides in from the right */
+    .reveal-right  { transform: translateX(40px);  transition-delay: 0.22s; }
+
+    /* When triggered by observer — all settle to natural position */
+    .reveal-left.is-visible,
+    .reveal-bottom.is-visible,
+    .reveal-right.is-visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-bottom, .reveal-right {
+        opacity: 1; transform: none; transition: none;
+      }
+    }
+
+    /* ============================================
+       10. RESPONSIVE
+       ============================================ */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .receipt { order: -1; padding: 0.5rem 0; }
+      .receipt__card {
+        transform: rotate(-1deg);
+        /* Prevent card hover scale from causing horizontal scroll on mobile */
+        max-width: 300px;
+      }
+      /* Disable hover scale on mobile — no hover on touch screens anyway */
+      .receipt__card:hover {
+        transform: rotate(-1deg) translateY(-6px);
+      }
+
+      .services { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+
+      .booking { grid-template-columns: 1fr; }
+      .reserve-card { position: static; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+    }
+
+    @media (max-width: 480px) {
+      .receipt { padding: 0; }
+      .receipt__card {
+        max-width: 100%;
+        transform: rotate(0deg); /* flat on very small screens */
+        box-shadow: 0 4px 16px rgba(35,32,23,0.10);
+      }
+      .receipt__card:hover {
+        transform: translateY(-4px);
+      }
+      /* Disable the glowing border frame on mobile — performance */
+      .receipt__card::after { display: none; }
+    }
+
+    @media (max-width: 700px) {
+      .nav__links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg);
+        border-bottom: 1px solid var(--color-border);
+        flex-direction: column;
+        gap: 0;
+        padding: var(--space-sm) var(--space-md);
+        display: none;
+      }
+      .nav__links.is-open { display: flex; }
+      .nav__links li { padding-block: var(--space-xs); border-bottom: 1px solid var(--color-border); }
+      .nav__links li:last-child { border-bottom: none; }
+      .nav__toggle { display: flex; }
+    }
+
+    #backToTopBtn {
+      position: fixed;
+      bottom: 2rem;
+      left: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--color-accent);
+      color: var(--color-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+
+       /* Hidden by default */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+
+      z-index: 60;
+    }
+
+    #backToTopBtn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    #backToTopBtn:hover {
+      background-color: #264a40;
+    }
+    /* =====================================================
+       CUSTOM CURSOR
+       ===================================================== */
+
+    /* Hide the default system cursor on desktop only */
+    @media (pointer: fine) {
+
+      * { cursor: none !important; }
+
+      /* Outer ring — follows cursor with a slight lag (done in JS) */
+      .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--color-accent);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width      0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          height     0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.25s ease,
+          background   0.25s ease,
+          opacity      0.3s ease;
+        opacity: 0; /* hidden until mouse moves */
+      }
+
+      /* Dot — sits exactly on the cursor */
+      .cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        background-color: var(--color-accent);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition:
+          width      0.2s ease,
+          height     0.2s ease,
+          background 0.2s ease,
+          opacity    0.3s ease;
+        opacity: 0;
+      }
+
+      /* --- State: hovering a LINK or BUTTON --- */
+      /* Ring expands and fills with a soft tint */
+      .cursor-ring.is-hovering-link {
+        width: 52px;
+        height: 52px;
+        background-color: rgba(47, 93, 80, 0.08);
+        border-color: var(--color-accent);
+      }
+      /* Dot shrinks and hides — ring takes over */
+      .cursor-dot.is-hovering-link {
+        width: 3px;
+        height: 3px;
+        background-color: var(--color-accent);
+      }
+
+      /* --- State: hovering the RECEIPT CARD --- */
+      /* Ring turns golden and gets bigger — like a spotlight frame */
+      .cursor-ring.is-hovering-card {
+        width: 64px;
+        height: 64px;
+        border-color: var(--color-accent-2);
+        background-color: rgba(194, 118, 46, 0.07);
+        border-width: 2.5px;
+      }
+      .cursor-dot.is-hovering-card {
+        background-color: var(--color-accent-2);
+        width: 5px;
+        height: 5px;
+      }
+
+      /* --- State: clicking (mousedown) --- */
+      .cursor-ring.is-clicking {
+        width: 24px;
+        height: 24px;
+        background-color: rgba(47, 93, 80, 0.18);
+        transition:
+          width  0.1s ease,
+          height 0.1s ease;
+      }
+      .cursor-dot.is-clicking {
+        width: 10px;
+        height: 10px;
+      }
+
+      /* --- State: hovering TEXT (paragraphs, headings) --- */
+      /* Ring becomes a thin vertical bar — like a text insertion cursor */
+      .cursor-ring.is-hovering-text {
+        width: 3px;
+        height: 28px;
+        border-radius: 2px;
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
+      }
+      .cursor-dot.is-hovering-text {
+        opacity: 0;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="nav__logo">
+        <img src="logo-full_2.png" alt="Grow with Webs logo">
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#services">What I Build</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#book">Book a Slot</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero container">
+      <div class="hero__content reveal">
+        <p class="hero__eyebrow">Freelance Web Developer · Agra</p>
+        <h1 class="hero__title">Websites that work as hard as <em>your business</em>.</h1>
+        <p class="hero__lead">
+          I design and build clean, fast, fully responsive websites for gyms, schools, salons,
+          clinics and local businesses — with working forms, WhatsApp alerts, and
+          online payments built in.
+        </p>
+        <div class="hero__actions">
+          <a href="#pricing" class="btn btn--primary">See Pricing</a>
+          <a href="#book" class="btn btn--ghost">Book a Free Call</a>
+        </div>
+        <br>
+        <div>      
+          <a href="https://omsinghportfolio.web.app" target="_blank" class="btn btn--primary" >Personal Portfolio</a>
+          <a href="https://nexerametrics.web.app" target="_blank" class="btn btn--primary" >Second Branch</a>
+
+        </div>
+      </div>
+
+      <!-- Signature element: a small "estimate receipt" card -->
+      <figure class="receipt reveal" aria-hidden="true">
+        <div class="receipt__card">
+          <p class="receipt__label">Project Estimate</p>
+          <h3 class="receipt__name">Your Business Website</h3>
+          <ul class="receipt__items">
+            <li><span>Design &amp; layout</span><span>Included</span></li>
+            <li><span>Working contact form</span><span>Included</span></li>
+            <li><span>WhatsApp integration</span><span>Included</span></li>
+            <li><span>Mobile optimisation</span><span>Included</span></li>
+          </ul>
+          <div class="receipt__total">
+            <span>Starting at</span>
+            <span class="receipt__price" id="receiptPrice">
+              <span class="price__text">₹1,999</span>
+              <span class="price__sparkles" aria-hidden="true">
+                <span class="sp sp1">✦</span>
+                <span class="sp sp2">✦</span>
+                <span class="sp sp3">✦</span>
+                <span class="sp sp4">✦</span>
+              </span>
+            </span>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ================= WHAT I BUILD ================= -->
+    <section class="section section--alt container" id="services">
+      <p class="section__eyebrow reveal">What I Build</p>
+      <h2 class="section__title reveal">Everything your business website actually needs</h2>
+      <p class="section__lead reveal">
+        From a simple information page to a fully automated booking and payments system —
+        each project is built around what your business actually does, not a generic template.
+      </p>
+
+      <div class="services">
+        <article class="service-card reveal">
+          <p class="service-card__icon">01</p>
+          <h3>Informational Sites</h3>
+          <p>Clean, fast, responsive pages that introduce your business and make it easy for people to reach you.</p>
+        </article>
+        <article class="service-card reveal">
+          <p class="service-card__icon">02</p>
+          <h3>Business Sites</h3>
+          <p>Working forms, galleries, admin access and WhatsApp integration so customers can reach you instantly.</p>
+        </article>
+        <article class="service-card reveal">
+          <p class="service-card__icon">03</p>
+          <h3>Advanced Systems</h3>
+          <p>Full admin panels, automated WhatsApp alerts, and secure online payments — all built into your site.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section class="section container" id="pricing">
+      <p class="section__eyebrow reveal">Pricing</p>
+      <h2 class="section__title reveal">Pick the plan that fits your business</h2>
+      <p class="section__lead reveal">
+        Tap "Choose this plan" to carry it straight into the booking form below —
+        no need to re-type anything.
+      </p>
+
+      <!-- STARTER GROUP -->
+      <div class="pricing-group">
+        <p class="pricing-group__title">Starter — Informational Websites</p>
+        <div class="pricing-grid">
+
+          <article class="price-card reveal-left">
+            <h3 class="price-card__name">Starter Basic</h3>
+            <p class="price-card__price">₹1,999</p>
+            <ul class="price-card__features">
+              <li>3-page website (Home, About, Contact)</li>
+              <li>Fully responsive design</li>
+              <li>Clean template-based layout</li>
+              <li>Social &amp; contact links connected</li>
+            </ul>
+            <button class="btn btn--ghost btn--block plan-select" data-plan="Starter Basic" data-price="1999">
+              Choose this plan
+            </button>
+          </article>
+
+          <article class="price-card reveal-bottom">
+            <h3 class="price-card__name">Starter Standard</h3>
+            <p class="price-card__price">₹2,499</p>
+            <ul class="price-card__features">
+              <li>Everything in Starter Basic</li>
+              <li>1–2 additional pages (Services / Gallery)</li>
+              <li>Social media links across all pages</li>
+            </ul>
+            <button class="btn btn--ghost btn--block plan-select" data-plan="Starter Standard" data-price="2599">
+              Choose this plan
+            </button>
+          </article>
+
+          <article class="price-card reveal-right">
+            <h3 class="price-card__name">Starter Premium</h3>
+            <p class="price-card__price">₹2,999</p>
+            <ul class="price-card__features">
+              <li>Everything in Starter Standard</li>
+              <li>Fully customizable design &amp; branding</li>
+              <li>Multi-page layout</li>
+              <li>Google Maps location embed</li>
+              <li>Basic SEO setup</li>
+            </ul>
+            <button class="btn btn--ghost btn--block plan-select" data-plan="Starter Premium" data-price="2999">
+              Choose this plan
+            </button>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- BUSINESS GROUP -->
+      <div class="pricing-group">
+        <p class="pricing-group__title">Business — Commercial Websites</p>
+        <div class="pricing-grid">
+
+          <article class="price-card reveal-left">
+            <h3 class="price-card__name">Business Basic</h3>
+            <p class="price-card__price">₹3,499</p>
+            <ul class="price-card__features">
+              <li>5–7 page website</li>
+              <li>Professional custom UI/UX</li>
+              <li>1 working form with secure storage</li>
+              <li>WhatsApp &amp; social icons connected</li>
+              <li>Basic admin access to your content</li>
+            </ul>
+            <button class="btn btn--ghost btn--block plan-select" data-plan="Business Basic" data-price="3499">
+              Choose this plan
+            </button>
+          </article>
+
+          <article class="price-card price-card--featured reveal-bottom">
+            <h3 class="price-card__name">Business Standard</h3>
+            <p class="price-card__price">₹4,999</p>
+            <ul class="price-card__features">
+              <li>Everything in Business Basic</li>
+              <li>Additional pages as needed</li>
+              <li>2 working forms</li>
+              <li>Fully customizable UI/UX</li>
+              <li>Automatic email confirmation on submit</li>
+            </ul>
+            <button class="btn btn--primary btn--block plan-select" data-plan="Business Standard" data-price="4999">
+              Choose this plan
+            </button>
+          </article>
+
+          <article class="price-card reveal-right">
+            <h3 class="price-card__name">Business Advanced</h3>
+            <p class="price-card__price">₹7,999</p>
+            <ul class="price-card__features">
+              <li>Everything in Basic &amp; Standard</li>
+              <li>Full admin panel — edit content yourself</li>
+              <li>Automated WhatsApp notifications</li>
+              <li>Completely custom UI/UX</li>
+              <li>Online payments accepted on your site</li>
+            </ul>
+            <button class="btn btn--ghost btn--block plan-select" data-plan="Business Advanced" data-price="7999">
+              Choose this plan
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING + RESERVE ================= -->
+    <section class="section section--alt container" id="book">
+      <p class="section__eyebrow reveal">Book a Slot</p>
+      <h2 class="section__title reveal">Let's talk about your website</h2>
+      <p class="section__lead reveal">
+        Fill this in and I'll reach out on WhatsApp to discuss your project —
+        or reserve your slot right away with a small advance below.
+      </p>
+
+      <div class="booking">
+
+        <!-- Left: booking form -->
+        <div class="reveal">
+          <div class="selected-plan" id="selectedPlanBox">
+            No plan selected yet — <a href="#pricing">pick one from the pricing section</a>,
+            or just fill the form and we'll figure out the right fit together.
+          </div>
+
+          <form id="bookingForm">
+            <div class="form-field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Rohan Sharma" required>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">WhatsApp number</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" required pattern="[0-9]{10}">
+            </div>
+
+            <div class="form-field">
+              <label for="businessType">What's your business?</label>
+              <select id="businessType" name="businessType" required>
+                <option value="" disabled selected>Select one</option>
+                <option value="Gym">Gym / Fitness</option>
+                <option value="School">School / Coaching</option>
+                <option value="Salon">Salon / Spa</option>
+                <option value="Clinic">Clinic / Healthcare</option>
+                <option value="Retail">Retail / Shop</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="message">Tell me a bit about what you need</label>
+              <textarea id="message" name="message" placeholder="e.g. I need a simple website with a booking form for my gym..."></textarea>
+            </div>
+
+            <!-- This stays empty until a plan is chosen above -->
+            <input type="hidden" id="selectedPlan" name="selectedPlan" value="">
+
+            <button type="submit" class="btn btn--primary btn--block">Send my details</button>
+            <p class="form-status" id="formStatus"></p>
+          </form>
+        </div>
+
+        <!-- Right: reserve with advance payment -->
+        <aside class="reserve-card reveal">
+          <h3>Reserve your slot</h3>
+          <p>
+            I take on a limited number of projects at a time. Pay a small refundable
+            advance to lock your spot, and we'll begin work within 24 hours.
+          </p>
+          <p class="reserve-card__amount">₹499 <small>/ advance booking</small></p>
+          <button class="btn btn--primary btn--block" id="payButton">Pay ₹499 &amp; Reserve</button>
+          <p class="reserve-card__note">
+            Secure payment via Razorpay (UPI, cards, netbanking). Fully adjusted against your final project cost.
+          </p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-logo reveal">
+        <img src="logo-full_2.png" alt="Grow with Webs">
+      </div>
+
+      <div class="footer-grid">
+        <div class="reveal">
+          <h4>Om — Web Developer</h4>
+          <address>
+            Agra, Uttar Pradesh, India<br>
+            <a href="tel:+919520903782">+91 95209 03782</a><br>
+            <a href="https://wa.me/919520903782" target="_blank" rel="noopener">Chat on WhatsApp</a><br>
+            <a href="https://instagram.com/not_your.umesh" target="_blank" rel="noopener">Instagram</a>
+            <br>
+            <a href="" target="_blank" rel="noopener">growwithwebs01@gmail.com</a>
+
+          </address>
+        </div>
+
+        <div class="reveal">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#services">What I Build</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#book">Book a Slot</a></li>
+            <li><a href="MyWebPolicy.html">Policies</a></li>
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <h4>Plans in both type</h4>
+          <ul>
+            <li>basic</li>
+            <li>best</li>
+            <li>Advanced</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © <time datetime="2026">2026 </time><a href="Ownership.html"> OM</a><address> Ram bagh, AGRA, Uttar Pradesh</address>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating action buttons -->
+  <div class="floating-actions">
+          <!-- Back to Top button -->
+          <button id="backToTopBtn" aria-label="Back to top">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+    <a class="floating-actions__btn floating-actions__btn--call" href="tel:+919520903782">
+      Call
+    </a>
+    <a class="floating-actions__btn floating-actions__btn--insta" href="https://instagram.com/not_your.umesh" target="_blank" rel="noopener">
+      Instagram
+    </a>
+    <a class="floating-actions__btn floating-actions__btn--whatsapp" href="https://wa.me/919520903782" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+  </div>
+
+  <!-- Razorpay checkout script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- ================================================================
+       MAIN SCRIPT (type="module" so we can use Firebase's import syntax)
+       ================================================================ -->
+  <script type="module">
+
+    /* ----------------------------------------------------------
+       SETUP NOTES FOR OM — read this before editing anything below
+       ----------------------------------------------------------
+       1. FIREBASE: config below is YOUR project - already filled in.
+          For the booking form to save data, go to Firebase Console ->
+          Firestore Database -> Rules, and (for now, while testing)
+          allow writes to the "bookings" collection. We'll tighten
+          this with real security rules in Phase 2.
+
+       2. RAZORPAY: replace 'rzp_test_YOUR_KEY_ID' below with the
+          Key ID from your Razorpay Test Mode dashboard
+          (Settings -> API Keys). The Key SECRET should never go
+          here - that stays server-side only (Phase 4).
+
+       3. ADMIN PANEL + WHATSAPP AUTOMATION: these need Firebase Auth
+          and a Cloud Function (Phase 2 & 3 of our plan) - not wired
+          up yet on purpose, so we build them together step by step.
+       ---------------------------------------------------------- */
+
+    // ---- 1. FIREBASE SETUP ----
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBjnQqWaNlnzDF1-iB1dhncaGOykVP0OQM",
+      authDomain: "my-portfolio-website-afd8c.firebaseapp.com",
+      projectId: "my-portfolio-website-afd8c",
+      storageBucket: "my-portfolio-website-afd8c.firebasestorage.app",
+      messagingSenderId: "584821323625",
+      appId: "1:584821323625:web:08b265127c2079d155aff8"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const db = getFirestore(firebaseApp);
+
+    // ---- 2. NAV: mobile menu toggle ----
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // ---- 3. SCROLL REVEAL ANIMATION ----
+    const revealElements = document.querySelectorAll(".reveal, .reveal-left, .reveal-bottom, .reveal-right");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target); // animate once only
+        }
+      });
+    }, { threshold: 0.75 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // ---- 4. PRICING: "Choose this plan" buttons ----
+    const planButtons = document.querySelectorAll(".plan-select");
+    const selectedPlanInput = document.getElementById("selectedPlan");
+    const selectedPlanBox = document.getElementById("selectedPlanBox");
+
+    let currentPlanName = "";
+    let currentPlanPrice = "";
+
+    planButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        currentPlanName = button.dataset.plan;
+        currentPlanPrice = button.dataset.price;
+
+        // Highlight the chosen card, un-highlight the rest
+        document.querySelectorAll(".price-card").forEach((card) => {
+          card.classList.remove("is-selected");
+        });
+        button.closest(".price-card").classList.add("is-selected");
+
+        // Update the hidden form field
+        selectedPlanInput.value = currentPlanName;
+
+        // Update the summary box near the booking form
+        selectedPlanBox.innerHTML =
+          `You selected <strong>${currentPlanName} — ₹${Number(currentPlanPrice).toLocaleString("en-IN")}</strong>. ` +
+          `<a href="#book">Scroll down</a> to send your details.`;
+
+        // Smoothly take them to the booking section
+        document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    // ---- 5. BOOKING FORM: save to Firestore ----
+    const bookingForm = document.getElementById("bookingForm");
+    const formStatus = document.getElementById("formStatus");
+
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault(); // stop the page from reloading
+
+      const submitButton = bookingForm.querySelector("button[type='submit']");
+      submitButton.disabled = true;
+      formStatus.textContent = "Sending...";
+      formStatus.className = "form-status";
+
+      const bookingData = {
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        businessType: document.getElementById("businessType").value,
+        message: document.getElementById("message").value.trim(),
+        selectedPlan: selectedPlanInput.value || "Not specified",
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        // Save this booking as a new document inside the "bookings" collection
+        await addDoc(collection(db, "bookings"), bookingData);
+
+        formStatus.textContent = "Thanks! I've received your details and will reach out on WhatsApp soon.";
+        formStatus.classList.add("form-status--success");
+        bookingForm.reset();
+        selectedPlanInput.value = "";
+
+      } catch (error) {
+        console.error("Error saving booking:", error);
+        formStatus.textContent = "Something went wrong. Please try again, or message me directly on WhatsApp.";
+        formStatus.classList.add("form-status--error");
+
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    // ---- 6. RAZORPAY: advance booking payment ----
+    const payButton = document.getElementById("payButton");
+
+    payButton.addEventListener("click", () => {
+      const options = {
+        key: "rzp_live_T1xQEJ0m2r87eB", // <-- replace with your real Razorpay Test Key ID
+        amount: 49900, // amount in paise -> ₹499.00
+        currency: "INR",
+        name: "Om - Web Developer",
+        description: currentPlanName
+          ? `Advance booking - ${currentPlanName}`
+          : "Advance booking - Project slot",
+
+        // This runs ONLY if the payment popup completes successfully.
+        // NOTE: for real production use, the payment should also be
+        // verified on a server (Phase 4 of our plan).
+        handler: function (response) {
+          formStatus.textContent =
+            `Payment received (ID: ${response.razorpay_payment_id}). I'll confirm your slot on WhatsApp shortly!`;
+          formStatus.className = "form-status form-status--success";
+          document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+        },
+
+        prefill: {
+          name: document.getElementById("name").value || "",
+          contact: document.getElementById("phone").value || ""
+        },
+
+        theme: {
+          color: "#2F5D50"
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    });
+
+       // ---- BACK TO TOP BUTTON ----
+      const backToTopBtn = document.getElementById("backToTopBtn");
+
+       // Show the button only after scrolling down a bit
+       window.addEventListener("scroll", () => {
+       if (window.scrollY > 300) {
+          backToTopBtn.classList.add("show");
+       } else {
+          backToTopBtn.classList.remove("show");
+       }
+      });
+
+      // When clicked, smoothly scroll to the top
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+       });
+      });
+
+  </script>
+  <!-- =====================================================
+       CUSTOM CURSOR ELEMENTS
+       Two divs: a dot (exact position) + a ring (lags behind)
+       ===================================================== -->
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot"  id="cursorDot"></div>
+
+  <script>
+  // =====================================================
+  // CUSTOM CURSOR SCRIPT
+  // =====================================================
+
+  const ring = document.getElementById("cursorRing");
+  const dot  = document.getElementById("cursorDot");
+
+  // We track where the mouse actually is
+  let mouseX = 0;
+  let mouseY = 0;
+
+  // The ring follows with a slight lag — these are its current position
+  let ringX = 0;
+  let ringY = 0;
+
+  // How quickly the ring catches up to the mouse (0 = never, 1 = instant)
+  // 0.12 = smooth, slightly behind — feels like it's floating
+  const LAG = 0.12;
+
+  // Show cursors once mouse moves for the first time
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    // Dot follows instantly — exact cursor position
+    dot.style.left = mouseX + "px";
+    dot.style.top  = mouseY + "px";
+
+    // Make visible on first move
+    ring.style.opacity = "1";
+    dot.style.opacity  = "1";
+  });
+
+  // Hide when mouse leaves the window
+  document.addEventListener("mouseleave", () => {
+    ring.style.opacity = "0";
+    dot.style.opacity  = "0";
+  });
+  document.addEventListener("mouseenter", () => {
+    ring.style.opacity = "1";
+    dot.style.opacity  = "1";
+  });
+
+  // Ring smoothly follows mouse with lag — runs every animation frame
+  function animateRing() {
+    // Move ring a little bit closer to mouse each frame
+    ringX += (mouseX - ringX) * LAG;
+    ringY += (mouseY - ringY) * LAG;
+
+    ring.style.left = ringX + "px";
+    ring.style.top  = ringY + "px";
+
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // ---- Click effects ----
+  document.addEventListener("mousedown", () => {
+    ring.classList.add("is-clicking");
+    dot.classList.add("is-clicking");
+  });
+  document.addEventListener("mouseup", () => {
+    ring.classList.remove("is-clicking");
+    dot.classList.remove("is-clicking");
+  });
+
+  // ---- Hover state changes ----
+  // We check what element the mouse is over and apply the right state
+
+  // Links and buttons → ring expands with green tint
+  const linkTargets = document.querySelectorAll(
+    "a, button, .btn, .price-card, .floating-actions__btn, #backToTopBtn, label, select, input, textarea"
+  );
+  linkTargets.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      ring.classList.add("is-hovering-link");
+      dot.classList.add("is-hovering-link");
+    });
+    el.addEventListener("mouseleave", () => {
+      ring.classList.remove("is-hovering-link");
+      dot.classList.remove("is-hovering-link");
+    });
+  });
+
+  // Receipt card → golden spotlight frame
+  const receiptCard = document.querySelector(".receipt__card");
+  if (receiptCard) {
+    receiptCard.addEventListener("mouseenter", () => {
+      ring.classList.remove("is-hovering-link");
+      dot.classList.remove("is-hovering-link");
+      ring.classList.add("is-hovering-card");
+      dot.classList.add("is-hovering-card");
+    });
+    receiptCard.addEventListener("mouseleave", () => {
+      ring.classList.remove("is-hovering-card");
+      dot.classList.remove("is-hovering-card");
+    });
+  }
+
+  // Headings and paragraphs → thin text bar cursor
+  const textTargets = document.querySelectorAll("h1, h2, h3, p, li, blockquote");
+  textTargets.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      // Don't override card or link state
+      if (
+        ring.classList.contains("is-hovering-card") ||
+        ring.classList.contains("is-hovering-link")
+      ) return;
+      ring.classList.add("is-hovering-text");
+      dot.classList.add("is-hovering-text");
+    });
+    el.addEventListener("mouseleave", () => {
+      ring.classList.remove("is-hovering-text");
+      dot.classList.remove("is-hovering-text");
+    });
+  });
+
+  // ---- PRICE: switch to idle glow after entry animation finishes ----
+  const priceEl = document.getElementById("receiptPrice");
+  if (priceEl) {
+    // Entry animation takes 1.4s delay + 0.6s duration = 2s total
+    setTimeout(() => {
+      priceEl.classList.add("price-glowing");
+    }, 2050);
+  }
+
+  </script>
+
+</body>
+</html>

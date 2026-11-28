@@ -1,0 +1,12 @@
+# This file tells search engine bots what they're allowed to look at.
+# "*" means "all bots" (Google, Bing, etc.)
+# "Allow: /" means "you can look at everything"
+
+User-agent: *
+Allow: /
+
+# Don't let bots crawl your admin page
+Disallow: /Ownership.html
+
+# Tells bots where to find the sitemap (full list of pages)
+Sitemap: https://growwithwebs.netlify.app/sitemap.xml
